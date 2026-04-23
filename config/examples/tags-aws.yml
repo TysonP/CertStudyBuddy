@@ -1,0 +1,95 @@
+# Starter tag groups for AWS certifications.
+# Extend for the specific exam you're studying.
+
+tag_groups:
+  iam-security:
+    domain: secure-architectures
+    keywords:
+      - "IAM"
+      - "KMS"
+      - "Secrets Manager"
+      - "Parameter Store"
+      - "Cognito"
+      - "Shield"
+      - "WAF"
+      - "GuardDuty"
+      - "Macie"
+      - "Security Hub"
+      - "bucket policy"
+      - "S3 Block Public Access"
+
+  compute:
+    domain: performant-architectures
+    keywords:
+      - "EC2"
+      - "Auto Scaling"
+      - "Lambda"
+      - "Fargate"
+      - "ECS"
+      - "EKS"
+      - "Beanstalk"
+      - "Batch"
+      - "Spot Instance"
+      - "Savings Plan"
+
+  storage:
+    domain: cost-optimized
+    keywords:
+      - "S3"
+      - "EBS"
+      - "EFS"
+      - "FSx"
+      - "Glacier"
+      - "Storage Gateway"
+      - "Intelligent-Tiering"
+      - "lifecycle policy"
+
+  networking:
+    domain: resilient-architectures
+    keywords:
+      - "VPC"
+      - "Transit Gateway"
+      - "Direct Connect"
+      - "Route 53"
+      - "CloudFront"
+      - "Global Accelerator"
+      - "NAT Gateway"
+      - "PrivateLink"
+      - "VPC endpoint"
+
+  database:
+    domain: performant-architectures
+    keywords:
+      - "RDS"
+      - "Aurora"
+      - "DynamoDB"
+      - "ElastiCache"
+      - "Redshift"
+      - "Neptune"
+      - "DocumentDB"
+      - "Read Replica"
+      - "Multi-AZ"
+
+  resilience:
+    domain: resilient-architectures
+    keywords:
+      - "Multi-AZ"
+      - "Multi-Region"
+      - "Route 53 failover"
+      - "Backup"
+      - "Pilot Light"
+      - "Warm Standby"
+      - "RPO"
+      - "RTO"
+      - "Cross-Region Replication"
+
+  cost:
+    domain: cost-optimized
+    keywords:
+      - "Savings Plan"
+      - "Reserved Instance"
+      - "Spot"
+      - "Cost Explorer"
+      - "Budgets"
+      - "Trusted Advisor"
+      - "S3 Intelligent-Tiering"

@@ -1,0 +1,209 @@
+# Tag groups for Microsoft Azure certifications (AZ-305, AZ-104, AZ-500, etc.).
+# Format: each tag_group maps a set of keywords to a domain.
+# The ingest script uses these to classify each question.
+#
+# - `domain` must match an `id` in your cert.yml domains list.
+# - `keywords` are matched case-insensitively as substrings.
+# - A question gets tagged with every matching group; the group with the most
+#   keyword hits becomes the primary domain.
+
+tag_groups:
+  identity-core:
+    domain: identity
+    keywords:
+      - "Azure AD"
+      - "Entra"
+      - "Conditional Access"
+      - "PIM"
+      - "Privileged Identity"
+      - "access review"
+      - "MFA"
+      - "Identity Protection"
+      - "B2B"
+      - "B2C"
+      - "managed identity"
+      - "service principal"
+      - "SAML"
+      - "OpenID"
+      - "OAuth"
+
+  governance:
+    domain: identity
+    keywords:
+      - "Azure Policy"
+      - "Management Group"
+      - "Blueprint"
+      - "Resource Lock"
+      - "initiative"
+      - "RBAC"
+      - "role-based access"
+      - "custom role"
+      - "Landing Zone"
+
+  monitoring:
+    domain: identity
+    keywords:
+      - "Log Analytics"
+      - "Azure Monitor"
+      - "Application Insights"
+      - "Sentinel"
+      - "Defender"
+      - "workbook"
+      - "alert rule"
+      - "action group"
+      - "Kusto"
+      - "KQL"
+      - "diagnostic setting"
+
+  security:
+    domain: identity
+    keywords:
+      - "Key Vault"
+      - "HSM"
+      - "encryption"
+      - "Customer-Managed Key"
+      - "CMK"
+      - "Managed HSM"
+      - "secret"
+      - "certificate"
+      - "DDoS Protection"
+      - "WAF"
+
+  data-relational:
+    domain: data
+    keywords:
+      - "SQL Database"
+      - "SQL Managed Instance"
+      - "Azure SQL"
+      - "elastic pool"
+      - "DTU"
+      - "vCore"
+      - "geo-replication"
+      - "failover group"
+      - "hyperscale"
+      - "Synapse"
+      - "Data Warehouse"
+
+  data-nosql:
+    domain: data
+    keywords:
+      - "Cosmos"
+      - "consistency"
+      - "partition key"
+      - "RU/s"
+      - "Table Storage"
+      - "MongoDB API"
+      - "Gremlin"
+      - "Cassandra"
+
+  data-storage:
+    domain: data
+    keywords:
+      - "Storage Account"
+      - "Blob"
+      - "Data Lake"
+      - "ADLS"
+      - "hot tier"
+      - "cool tier"
+      - "archive tier"
+      - "lifecycle"
+      - "immutable"
+      - "SFTP"
+      - "NFS"
+      - "Azure Files"
+      - "GRS"
+      - "ZRS"
+      - "LRS"
+      - "RA-GRS"
+      - "GZRS"
+
+  networking:
+    domain: infra
+    keywords:
+      - "Virtual Network"
+      - "VNet"
+      - "peering"
+      - "NSG"
+      - "ASG"
+      - "Azure Firewall"
+      - "VPN"
+      - "ExpressRoute"
+      - "Virtual WAN"
+      - "VWAN"
+      - "Bastion"
+      - "Front Door"
+      - "Application Gateway"
+      - "Traffic Manager"
+      - "Load Balancer"
+      - "Private Endpoint"
+      - "Private Link"
+      - "DDoS"
+      - "Route Table"
+      - "UDR"
+      - "service endpoint"
+
+  compute:
+    domain: infra
+    keywords:
+      - "Virtual Machine"
+      - "VM Scale Set"
+      - "VMSS"
+      - "App Service"
+      - "Function App"
+      - "Azure Functions"
+      - "AKS"
+      - "Kubernetes"
+      - "Container Apps"
+      - "Container Instance"
+      - "ACI"
+      - "Service Fabric"
+      - "Batch"
+
+  integration:
+    domain: infra
+    keywords:
+      - "Service Bus"
+      - "Event Hub"
+      - "Event Grid"
+      - "Logic App"
+      - "API Management"
+      - "APIM"
+      - "Relay"
+      - "Data Factory"
+
+  bcdr:
+    domain: bcdr
+    keywords:
+      - "Backup"
+      - "Recovery Services"
+      - "Site Recovery"
+      - "ASR"
+      - "RPO"
+      - "RTO"
+      - "failover"
+      - "availability zone"
+      - "availability set"
+      - "geo-redundant"
+      - "zone-redundant"
+      - "restore"
+      - "soft delete"
+      - "point-in-time"
+
+# BCDR is tricky because terms overlap with data/infra. When 2+ of these strong
+# signals appear in a question, force-promote the domain to bcdr regardless of
+# which tag_group had the most matches.
+bcdr_strong_signals:
+  - "recovery services"
+  - "site recovery"
+  - "rpo"
+  - "rto"
+  - "availability zone"
+  - "availability set"
+  - "geo-redundant"
+  - "zone-redundant"
+  - "failover group"
+  - "asr"
+  - "backup vault"
+  - "disaster recovery"
+  - "business continuity"
+bcdr_strong_signal_threshold: 2

@@ -1,0 +1,34 @@
+# Example cert config for Microsoft AZ-104 (Azure Administrator Associate)
+cert:
+  code: AZ-104
+  name: "Microsoft Azure Administrator"
+  vendor: Microsoft
+  passing_score: 700
+  total_points: 1000
+  exam_duration_minutes: 120
+  question_count_range: [40, 60]
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-104/"
+
+domains:
+  - id: identity
+    name: "Manage Azure identities and governance"
+    exam_weight: 0.22    # 20-25%
+  - id: storage
+    name: "Implement and manage storage"
+    exam_weight: 0.18    # 15-20%
+  - id: compute
+    name: "Deploy and manage Azure compute resources"
+    exam_weight: 0.22    # 20-25%
+  - id: networking
+    name: "Implement and manage virtual networking"
+    exam_weight: 0.22    # 20-25%
+  - id: monitor
+    name: "Monitor and maintain Azure resources"
+    exam_weight: 0.16    # 10-15%
+
+source_materials:
+  - type: practice_pdf
+    parser: examice_pdf
+    path: materials/questions.pdf
+
+tags_file: config/tags-azure.yml

@@ -1,0 +1,46 @@
+# Example cert config for Microsoft AZ-305 (Azure Solutions Architect Expert)
+# Copy this to ../cert.yml and edit to your exam.
+
+cert:
+  code: AZ-305
+  name: "Designing Microsoft Azure Infrastructure Solutions"
+  vendor: Microsoft
+  passing_score: 700
+  total_points: 1000
+  exam_duration_minutes: 120
+  question_count_range: [40, 60]
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-305/"
+
+# Official exam-outline domains. Weights should sum to ~1.0.
+# Fetch these from the vendor's exam outline PDF for any new cert.
+domains:
+  - id: infra
+    name: "Design infrastructure solutions"
+    exam_weight: 0.32    # 30-35% per official outline (midpoint)
+  - id: identity
+    name: "Design identity, governance, and monitoring solutions"
+    exam_weight: 0.28    # 25-30%
+  - id: data
+    name: "Design data storage solutions"
+    exam_weight: 0.25    # 25-30% (lower end chosen)
+  - id: bcdr
+    name: "Design business continuity solutions"
+    exam_weight: 0.15    # 10-15%
+
+# Source materials to ingest. Paths relative to repo root.
+source_materials:
+  - type: practice_pdf
+    parser: examice_pdf            # see program/analysis/parsers/
+    path: materials/questions.pdf
+  # Optional:
+  # - type: score_report_image
+  #   path: materials/prior_attempt.jpg
+  # - type: outline_pdf
+  #   parser: outline_pdf
+  #   path: materials/exam_outline.pdf
+  # - type: practice_docx
+  #   parser: docx_parser
+  #   path: materials/extra_qs.docx
+
+# Tag-group file tells the ingestor which keywords map to which topics/domains.
+tags_file: config/tags-azure.yml

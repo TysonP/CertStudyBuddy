@@ -1,0 +1,56 @@
+# ============================================================
+# CertStudyBuddy — default .gitignore
+# Keeps your personal study data and copyrighted material local.
+# ============================================================
+
+# Raw practice materials (copyrighted, PII) — ALWAYS local
+materials/*
+!materials/.gitkeep
+!materials/README.md
+
+# Personal score reports / screenshots
+*_failure_*.jpg
+*_failure_*.png
+*_score_*.jpg
+*_score_*.png
+
+# Your SQLite DB (contains question text + your attempt history)
+# Uncomment the next line if you want to sync progress between machines via a PRIVATE repo.
+# If your repo is PUBLIC, keep this line active to avoid leaking copyrighted question text.
+program/db/study.db
+
+# Your progress log (personal)
+progress/*
+!progress/.gitkeep
+!progress/README.md
+
+# Daily content generated for YOUR study run (keep local by default).
+# If you want these committed, comment the next 3 lines (only do this on a PRIVATE repo).
+program/briefs/day_*
+program/cheatsheets/day_*
+program/practice/day_*
+
+# Extracted question diagrams (derived from copyrighted PDFs)
+program/images/*
+!program/images/.gitkeep
+
+# Topic analysis report (references extracted question content)
+program/analysis/topic_report.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp
+*.tmp
+*.log
+scratch/

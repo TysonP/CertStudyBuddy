@@ -1,0 +1,32 @@
+# Example cert config for AWS Solutions Architect Associate (SAA-C03)
+cert:
+  code: SAA-C03
+  name: "AWS Certified Solutions Architect – Associate"
+  vendor: Amazon
+  passing_score: 720
+  total_points: 1000
+  exam_duration_minutes: 130
+  question_count_range: [65, 65]
+  url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+
+domains:
+  - id: secure-architectures
+    name: "Design Secure Architectures"
+    exam_weight: 0.30
+  - id: resilient-architectures
+    name: "Design Resilient Architectures"
+    exam_weight: 0.26
+  - id: performant-architectures
+    name: "Design High-Performing Architectures"
+    exam_weight: 0.24
+  - id: cost-optimized
+    name: "Design Cost-Optimized Architectures"
+    exam_weight: 0.20
+
+source_materials:
+  - type: practice_pdf
+    parser: generic_pdf            # use the LLM-assisted fallback for non-Examice sources
+    path: materials/questions.pdf
+
+# For non-Azure certs, point to a different tag file (or omit and let the AI generate one).
+tags_file: config/tags-aws.yml

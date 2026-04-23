@@ -1,0 +1,35 @@
+# Example cert config for CompTIA Security+ (SY0-701)
+cert:
+  code: SY0-701
+  name: "CompTIA Security+"
+  vendor: CompTIA
+  passing_score: 750
+  total_points: 900
+  exam_duration_minutes: 90
+  question_count_range: [90, 90]
+  url: "https://www.comptia.org/certifications/security"
+
+domains:
+  - id: threats-vulns
+    name: "General Security Concepts"
+    exam_weight: 0.12
+  - id: threat-sources
+    name: "Threats, Vulnerabilities, and Mitigations"
+    exam_weight: 0.22
+  - id: architecture
+    name: "Security Architecture"
+    exam_weight: 0.18
+  - id: operations
+    name: "Security Operations"
+    exam_weight: 0.28
+  - id: governance
+    name: "Security Program Management and Oversight"
+    exam_weight: 0.20
+
+source_materials:
+  - type: practice_pdf
+    parser: generic_pdf
+    path: materials/questions.pdf
+
+# No starter tag file for Security+ yet; the AI will help generate one during intake.
+# tags_file: config/tags-secplus.yml
